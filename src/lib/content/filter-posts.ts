@@ -99,7 +99,7 @@ export function collectTags(posts: BrowsablePost[]): string[] {
 }
 
 /** Categories with at least one post, in categories.json (file) order. */
-export function presentCategories(posts: BrowsablePost[], all: BlogCategory[]): BlogCategory[] {
+export function presentCategories(posts: { categories: string[] }[], all: BlogCategory[]): BlogCategory[] {
   const used = new Set(posts.flatMap((p) => p.categories))
   return all.filter((c) => used.has(c.id))
 }
