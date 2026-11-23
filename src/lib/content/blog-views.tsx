@@ -57,6 +57,7 @@ export async function BlogIndex() {
     imageSrc: resolveImageSrc(p.frontmatter.image),
     imageAlt: p.frontmatter.image_alt,
     tags: p.frontmatter.tags ?? [],
+    categories: p.categories,
     contentType: asPostContentType(p.frontmatter.content_type),
   }))
 

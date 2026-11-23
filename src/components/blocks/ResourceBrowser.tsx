@@ -57,7 +57,7 @@ export function ResourceBrowser({ posts, basePath }: { posts: BrowsablePost[]; b
   const types = useMemo(() => presentContentTypes(posts), [posts])
   const tags = useMemo(() => collectTags(posts), [posts])
   const visible = useMemo(
-    () => filterPosts(posts, { search: deferredSearch, contentType, tag, sort }),
+    () => filterPosts(posts, { search: deferredSearch, contentType, tag, category: null, sort }),
     [posts, deferredSearch, contentType, tag, sort],
   )
 
