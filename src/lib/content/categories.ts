@@ -16,9 +16,9 @@ const CategorySchema = z.object({
 })
 
 /**
- * Parse the text of categories.json. Invalid entries are skipped, duplicate
- * ids/slugs keep the first. A non-empty list with zero valid entries is a
- * corrupt file, not an empty one. Never throws; returns [] when unusable.
+ * Parse the text of categories.json. Any invalid or duplicate (id/slug) entry
+ * makes the whole file corrupt — a partially-corrupt file is never read as a
+ * smaller list. Never throws; returns [] when unusable.
  */
 export function parseCategories(text: string): BlogCategory[] {
   let data: unknown
@@ -35,16 +35,15 @@ export function parseCategories(text: string): BlogCategory[] {
   const slugs = new Set<string>()
   for (const item of list) {
     const r = CategorySchema.safeParse(item)
-    if (!r.success) continue
+    if (!r.success) return []
     const c = r.data
-    if (ids.has(c.id) || slugs.has(c.slug)) continue
+    if (ids.has(c.id) || slugs.has(c.slug)) return []
     ids.add(c.id)
     slugs.add(c.slug)
     const cat: BlogCategory = { id: c.id, name: c.name, slug: c.slug }
     if (c.description !== undefined) cat.description = c.description
     out.push(cat)
   }
-  if (list.length > 0 && out.length === 0) return []
   return out
 }
 

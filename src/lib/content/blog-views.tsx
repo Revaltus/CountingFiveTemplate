@@ -48,7 +48,7 @@ export async function blogIndexMetadata(): Promise<Metadata> {
     description,
     alternates: { canonical },
     openGraph: { title: socialTitle, description, url: canonical, type: 'website', images: [{ url: '/api/og', width: 1200, height: 630 }] },
-    twitter: { card: 'summary_large_image', title, description, images: ['/api/og'] },
+    twitter: { card: 'summary_large_image', title: socialTitle, description, images: ['/api/og'] },
   }
 }
 

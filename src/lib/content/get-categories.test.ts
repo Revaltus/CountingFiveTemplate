@@ -40,17 +40,22 @@ describe('readCategoriesFile', () => {
 })
 
 describe('parseCategories', () => {
-  it('skips invalid entries and dedupes id/slug first-wins', () => {
-    const out = parseCategories(JSON.stringify({ categories: [
+  it('treats any invalid or duplicate entry as a corrupt file (renders none)', () => {
+    const good = [
       { id: 'c-aaaaaa', name: 'A', slug: 'a' },
+      { id: 'c-ffffff', name: 'F', slug: 'f' },
+    ]
+    const bad = [
       { id: 'c-aaaaaa', name: 'dup id', slug: 'z' },
       { id: 'c-cccccc', name: 'dup slug', slug: 'a' },
       { id: 'bad', name: 'B', slug: 'b' },
       { id: 'c-dddddd', name: '  ', slug: 'd' },
       { id: 'c-eeeeee', name: 'E', slug: 'Bad Slug' },
-      { id: 'c-ffffff', name: 'F', slug: 'f' },
-    ] }))
-    expect(out.map((c) => c.id)).toEqual(['c-aaaaaa', 'c-ffffff'])
+    ]
+    expect(parseCategories(JSON.stringify({ categories: good })).map((c) => c.id)).toEqual(['c-aaaaaa', 'c-ffffff'])
+    for (const entry of bad) {
+      expect(parseCategories(JSON.stringify({ categories: [...good, entry] }))).toEqual([])
+    }
   })
   it('treats a non-empty list with no valid entries as invalid', () => {
     expect(parseCategories(JSON.stringify({ categories: [{ id: 'x' }] }))).toEqual([])
