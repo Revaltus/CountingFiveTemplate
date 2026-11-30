@@ -32,6 +32,9 @@ describe('parseMeasurementConfig', () => {
     ['uppercase source', JSON.stringify({ ...valid, shortLinks: [{ code: 'a', to: '/', source: 'LinkedIn' }] })],
     ['protocol-relative target', JSON.stringify({ ...valid, shortLinks: [{ code: 'a', to: '//evil.com', source: 'x' }] })],
     ['absolute target', JSON.stringify({ ...valid, shortLinks: [{ code: 'a', to: 'https://evil.com', source: 'x' }] })],
+    ['route-pattern characters in the target', JSON.stringify({ ...valid, shortLinks: [{ code: 'a', to: '/guides/a:b', source: 'x' }] })],
+    ['parens in the target', JSON.stringify({ ...valid, shortLinks: [{ code: 'a', to: '/x(1)', source: 'x' }] })],
+    ['a second hash', JSON.stringify({ ...valid, shortLinks: [{ code: 'a', to: '/p#a#b', source: 'x' }] })],
     ['backslash target', JSON.stringify({ ...valid, shortLinks: [{ code: 'a', to: '/\\evil.com', source: 'x' }] })],
     [
       'duplicate code',

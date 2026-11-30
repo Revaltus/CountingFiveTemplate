@@ -24,8 +24,13 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const ShortLinkSchema = z.object({
   code: z.string().regex(SLUG).max(64),
   // Same-site path only: a leading "/" but not "//" (protocol-relative) or "/\"
-  // keeps /r/<code> from becoming an open redirect.
-  to: z.string().regex(/^\/(?![/\\])[^\s]*$/).max(512),
+  // keeps /r/<code> from becoming an open redirect. Allow-listed characters
+  // only: Next parses redirect destinations as path-to-regexp patterns, so a
+  // ":", "(", "*" etc. would fail the whole site's build.
+  to: z
+    .string()
+    .regex(/^\/(?![/\\])[A-Za-z0-9\-._~%/]*(?:\?[A-Za-z0-9\-._~%=&]*)?(?:#[A-Za-z0-9\-._~%]*)?$/)
+    .max(512),
   source: z.string().regex(SLUG).max(40),
   campaign: z.string().regex(SLUG).max(64).optional(),
 })
