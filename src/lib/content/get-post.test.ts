@@ -36,6 +36,14 @@ describe('future-dated posts', () => {
     expect(await getPost('past')).not.toBeNull()
     expect(await getPost('today')).not.toBeNull()
   })
+  it('keeps a post with a bare `date:` line (empty date = live)', async () => {
+    writeFileSync(
+      path.join(root, 'content', 'posts', 'nodate.md'),
+      '---\ntitle: "nodate"\nslug: nodate\nexcerpt: "x"\ndate:\n---\n\nBody\n',
+    )
+    expect(await getPost('nodate')).not.toBeNull()
+    expect(await listPostSlugs()).toContain('nodate')
+  })
   it('listPostSlugs returns only live slugs', async () => {
     expect((await listPostSlugs()).sort()).toEqual(['past', 'today'])
   })

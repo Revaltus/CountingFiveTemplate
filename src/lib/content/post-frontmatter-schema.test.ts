@@ -15,6 +15,11 @@ describe('PostFrontmatterSchema', () => {
     expect(out.tags).toEqual(['tax', 'small business'])
   })
 
+  it('maps a null or non-string date to an empty string', () => {
+    expect(PostFrontmatterSchema.parse({ title: 'T', date: null }).date).toBe('')
+    expect(PostFrontmatterSchema.parse({ title: 'T', date: 20260603 }).date).toBe('')
+  })
+
   it('rejects when title is missing or empty', () => {
     expect(() => PostFrontmatterSchema.parse({})).toThrow()
     expect(() => PostFrontmatterSchema.parse({ title: '' })).toThrow()
