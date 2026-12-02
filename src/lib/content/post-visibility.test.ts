@@ -18,4 +18,8 @@ describe('isPostLive', () => {
     expect(isPostLive(undefined, '2026-12-02')).toBe(true)
   })
   it('treats an invalid date as live', () => expect(isPostLive('soon', '2026-12-02')).toBe(true))
+  it('treats an impossible calendar day as live', () => {
+    expect(isPostLive('2026-13-45', '2026-12-02')).toBe(true)
+    expect(isPostLive('2026-02-30', '2026-12-02')).toBe(true)
+  })
 })
