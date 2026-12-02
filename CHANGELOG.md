@@ -2,6 +2,15 @@
 
 All notable changes to this template are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project loosely follows semver — though as a per-client template, "release" means "checkpoint on `main`" rather than a published package version.
 
+## [2026.09.17] — Scheduled posts
+
+### Added
+- **Future-dated posts are hidden** from every surface (index, post page,
+  related posts, category pages, sitemap, `llms.txt`, RSS feed) until a rebuild
+  on or after their `date` (compared as a calendar day in America/New_York).
+  A missing, empty or malformed date counts as live. The onboarding app's daily
+  job triggers that rebuild.
+
 ## [2026.09.16] — Measurement hygiene
 
 ### Added
