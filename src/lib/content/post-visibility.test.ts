@@ -23,3 +23,10 @@ describe('isPostLive', () => {
     expect(isPostLive('2026-02-30', '2026-12-02')).toBe(true)
   })
 })
+
+describe('isPostLive with a malformed today', () => {
+  it('fails open', () => {
+    expect(isPostLive('2099-01-01', 'garbage')).toBe(true)
+  })
+})
+

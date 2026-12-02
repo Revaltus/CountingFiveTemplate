@@ -23,7 +23,7 @@ export const PostFrontmatterSchema = z
       (v) =>
         v instanceof Date
           ? Number.isNaN(v.getTime()) ? undefined : v.toISOString().slice(0, 10)
-          : typeof v === 'string' ? v : undefined,
+          : typeof v === 'string' ? v.trim() : undefined,
       z.string().default('')
     ),
     author: z.string().optional(),

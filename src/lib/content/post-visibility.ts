@@ -12,12 +12,14 @@ function isRealCalendarDay(date: string): boolean {
 
 /** Today's calendar day in SITE_TZ as `YYYY-MM-DD`. */
 export function todayInSiteTz(now: Date = new Date()): string {
-  return new Intl.DateTimeFormat('en-CA', {
+  const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: SITE_TZ,
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
-  }).format(now)
+  }).formatToParts(now)
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? ''
+  return `${get('year')}-${get('month')}-${get('day')}`
 }
 
 /**
@@ -26,5 +28,7 @@ export function todayInSiteTz(now: Date = new Date()): string {
  */
 export function isPostLive(date: string | undefined, today: string = todayInSiteTz()): boolean {
   if (!date || !DAY_RE.test(date) || !isRealCalendarDay(date)) return true
+  // Fail open: a malformed `today` must never hide posts.
+  if (!DAY_RE.test(today)) return true
   return date <= today
 }
