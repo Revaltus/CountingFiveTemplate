@@ -11,6 +11,19 @@ All notable changes to this template are recorded here. The format follows [Keep
   A missing, empty or malformed date counts as live. The onboarding app's daily
   job triggers that rebuild.
 
+### Rollout notes (template 2026.09.16 → 2026.09.17)
+Ship in ONE commit, `c5-template.json` last. Safe on every site: existing posts
+are dated today or earlier, so nothing disappears; a blank, null or malformed
+`date` stays live. The onboarding app refuses future dates on sites below this
+version.
+- **Overwrite (M):** `CHANGELOG.md`, `docs/authoring-content.md`,
+  `src/lib/content/get-post.ts`, `src/lib/content/post-frontmatter-schema.test.ts`,
+  `src/lib/content/post-frontmatter-schema.ts`,
+  `src/lib/theme/template-marker.test.ts`
+- **Add (A):** `src/lib/content/get-post.test.ts`,
+  `src/lib/content/post-visibility.test.ts`, `src/lib/content/post-visibility.ts`
+- **Delete:** none. theme.css, package.json and package-lock.json untouched.
+
 ## [2026.09.16] — Measurement hygiene
 
 ### Added
